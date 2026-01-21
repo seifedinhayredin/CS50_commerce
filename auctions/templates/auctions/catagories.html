@@ -1,0 +1,33 @@
+{% extends 'auctions/layout.html' %}
+
+{% block body %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4 text-primary fw-bold">Browse Categories</h2>
+
+  {% if categories %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for category in categories %}
+        {% if category %}
+          <div class="col">
+            <div class="card shadow-sm border-0 rounded-4 h-100 text-center hover-card">
+              <div class="card-body">
+                <h5 class="card-title text-capitalize mb-3">{{ category }}</h5>
+                <a href="{% url 'catagory_listings' category %}" 
+                   class="btn btn-outline-primary rounded-pill px-4">
+                  View Listings
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info text-center mt-4">
+      No categories available yet.
+    </div>
+  {% endif %}
+</div>
+
+
+{% endblock %}

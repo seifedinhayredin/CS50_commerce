@@ -1,0 +1,67 @@
+
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+<div class="container my-5">
+  <h2 class="mb-4 text-center fw-bold text-uppercase">Active Listings</h2>
+
+  {% if listings %}
+    <div class="row gy-4">
+      {% for listing in listings %}
+        <div class="col-lg-10 mx-auto">
+          <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+            <div class="row g-0">
+              
+              <!-- Left side: image -->
+              <div class="col-md-4 bg-light d-flex align-items-center justify-content-center">
+                {% if listing.items_pic %}
+                  <a href="{% url 'displayDetail' listing.id %}" ><img src="{{ listing.items_pic.url }}" alt="{{ listing.title }}" 
+                       class="img-fluid rounded-start" style="height: 230px; width: 100%; object-fit: cover;"></a>
+                {% else %}
+                  <img src="https://via.placeholder.com/300x230?text=No+Image" 
+                       alt="No image available" class="img-fluid rounded-start" 
+                       style="height: 230px; width: 100%; object-fit: cover;">
+                {% endif %}
+              </div>
+
+              <!-- Right side: text -->
+              <div class="col-md-8">
+                <div class="card-body p-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h4 class="card-title text-primary fw-semibold mb-0">{{ listing.title }}</h4>
+                    
+                  </div>
+
+                  <p class="card-text text-muted mb-3">{{ listing.description }}</p>
+
+                  <p class="card-text mb-3">
+                    <strong>Starting Bid:</strong>
+                    <span class="text-success fw-bold">${{ listing.starting_bid }}</span>
+                  </p>
+                  <small class="text-muted">
+                     created {{ listing.created_date|date:"M d, Y, g:i a" }}
+                    </small>
+
+                 {% if listing.id %}
+                  <a href="{% url 'displayDetail' listing.id %}" class="btn btn-outline-primary btn-sm">
+                    View Details
+                  </a>
+                {% else %}
+                  <button class="btn btn-secondary btn-sm" disabled>No Details</button>
+                {% endif %}
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info text-center mt-4">
+      No active listings found.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

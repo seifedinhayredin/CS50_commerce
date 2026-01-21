@@ -1,0 +1,19 @@
+{% extends "auctions/layout.html" %}
+
+{%block body%}
+{%if listings%}
+    <div>
+    {% for listing in listings %}
+    <h2>{{ listing.title }}</h2>
+    <p>{{ listing.description }}</p>
+    <p>{{ listing.starting_bid }}</p>
+        
+
+    {% endfor %}
+
+
+    </div>
+{%else%}
+    <div>There is no list found</div>
+{%endif%}
+{%endblock%}

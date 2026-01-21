@@ -1,0 +1,59 @@
+{% extends "auctions/layout.html" %}
+{% block body %}
+
+<div class="container my-4">
+  <h2 class="mb-4 text-center fw-bold text-primary">My Watchlist</h2>
+
+  {% if all_watched_listings %}
+    <div class="row gy-4">
+      {% for listing in all_watched_listings %}
+        <div class="col-md-10 mx-auto">
+          <div class="card shadow-sm border-0">
+            <div class="row g-0 align-items-center">
+
+              <!-- Left side: Image -->
+              <div class="col-md-4">
+                {% if listing.items_pic %}
+                  <img src="{{ listing.items_pic.url }}" 
+                       alt="{{ listing.title }}" 
+                       class="img-fluid rounded-start" 
+                       style="height: 230px; width: 100%; object-fit: cover;">
+                {% else %}
+                  <img src="https://via.placeholder.com/300x230?text=No+Image" 
+                       alt="No image available" 
+                       class="img-fluid rounded-start" 
+                       style="height: 230px; width: 100%; object-fit: cover;">
+                {% endif %}
+              </div>
+
+              <!-- Right side: Details -->
+              <div class="col-md-8">
+                <div class="card-body">
+                  <h4 class="card-title text-primary fw-semibold">{{ listing.title }}</h4>
+                  <p class="card-text text-muted mb-2">{{ listing.description }}</p>
+                  <p class="card-text mb-2">
+                    <strong>Price:</strong> 
+                    <span class="text-success">${{ listing.starting_bid }}</span>
+                  </p>
+                  <a href="{% url 'displayDetail' listing.id %}" class="btn btn-outline-primary btn-sm">
+                    View Details
+                  </a>
+                  <a href="{% url 'remove_watchlist' listing.id %}" class="btn btn-outline-primary btn-sm">
+                    Remove from Watchlist
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info text-center mt-5">
+      Your watchlist is empty.
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}
